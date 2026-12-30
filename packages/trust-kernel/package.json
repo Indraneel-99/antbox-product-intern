@@ -1,0 +1,25 @@
+{
+  "name": "@proofledger/trust-kernel",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sqlite": "./src/ledger/sqlite-ledger.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx evals/run-evals.ts"
+  },
+  "dependencies": {
+    "currency-codes": "^2.2.0",
+    "decimal.js": "^10.5.0",
+    "js-yaml": "^4.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.13.10"
+  }
+}

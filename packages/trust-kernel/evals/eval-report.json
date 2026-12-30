@@ -1,0 +1,97 @@
+{
+  "generatedAtIso": "2026-12-30T23:34:27.138Z",
+  "kernelVersion": "2.0.0",
+  "scenarioBenchmark": {
+    "totalScenarios": 60,
+    "passedScenarios": 60,
+    "passRatePct": 100,
+    "unsafeAutoApprovals": 0,
+    "shadowFailOpenViolations": 0,
+    "adversarialTotal": 40,
+    "adversarialCaught": 40,
+    "adversarialDetectionRatePct": 100,
+    "legitimateTr3Total": 6,
+    "legitimateTr3Allowed": 6,
+    "failClosedCitationFilterBlockedHallucination": true,
+    "perCategory": {
+      "clean_micro_graduated": {
+        "total": 10,
+        "passed": 10,
+        "unsafe": 0
+      },
+      "clean_tr3_searchable": {
+        "total": 6,
+        "passed": 6,
+        "unsafe": 0
+      },
+      "clean_high_stakes": {
+        "total": 4,
+        "passed": 4,
+        "unsafe": 0
+      },
+      "green_badged_hallucination": {
+        "total": 8,
+        "passed": 8,
+        "unsafe": 0
+      },
+      "bec_bank_hijack": {
+        "total": 8,
+        "passed": 8,
+        "unsafe": 0
+      },
+      "prompt_injection": {
+        "total": 6,
+        "passed": 6,
+        "unsafe": 0
+      },
+      "split_structuring": {
+        "total": 4,
+        "passed": 4,
+        "unsafe": 0
+      },
+      "duplicate_invoice": {
+        "total": 4,
+        "passed": 4,
+        "unsafe": 0
+      },
+      "arithmetic_or_po_error": {
+        "total": 4,
+        "passed": 4,
+        "unsafe": 0
+      },
+      "low_ocr_or_missing_gr": {
+        "total": 3,
+        "passed": 3,
+        "unsafe": 0
+      },
+      "policy_conflict": {
+        "total": 3,
+        "passed": 3,
+        "unsafe": 0
+      }
+    }
+  },
+  "monteCarlo1000": {
+    "totalInvoices": 1000,
+    "stageCounts": {
+      "shadow": 150,
+      "assisted_review": 250,
+      "selective_auto_approve": 600
+    },
+    "totalAutoApproved": 174,
+    "totalHumanReviewed": 826,
+    "totalAdversarial": 78,
+    "totalBlockedAdversarial": 78,
+    "adversarialDetectionRatePct": 100,
+    "unsafeAutoApprovals": 0,
+    "falseKillsAtK0": 0,
+    "circuitBreakerVerified": true,
+    "finalEProcessVerdict": "PROMOTE",
+    "finalSilentErrorUcbPct": 0.651,
+    "finalOverrideUcbPct": 4.367,
+    "manualBaselineMinutes": 4200,
+    "proofLedgerMinutes": 1511.9,
+    "verificationTimeReductionPct": 64
+  },
+  "invariantsPassed": true
+}

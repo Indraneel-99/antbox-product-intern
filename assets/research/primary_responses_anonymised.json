@@ -1,0 +1,129 @@
+﻿[
+    {
+        "participantId":  "R03",
+        "submittedAt":  "2026-12-30T22:44:39.496Z",
+        "durationSec":  462,
+        "segment":  "Other professional finance",
+        "answers":  {
+                        "Q1":  "B",
+                        "Q2":  "E",
+                        "Q3":  "A",
+                        "Q4":  "B",
+                        "Q5":  "Uhh the changing part handling",
+                        "Q6":  [
+                                   "C",
+                                   "A"
+                               ],
+                        "Q7":  "A",
+                        "Q8":  "C",
+                        "Q9":  "A",
+                        "Q10":  "A",
+                        "Q11":  "B",
+                        "Q12":  "A",
+                        "Q13":  "A",
+                        "Q14":  null,
+                        "Q15":  "After finding out the mistakes i ask it to do a step by step analysis and read out what is said so it cross checks it works"
+                    },
+        "states":  {
+                       "Q1":  "ANSWERED",
+                       "Q2":  "ANSWERED",
+                       "Q3":  "ANSWERED",
+                       "Q4":  "ANSWERED",
+                       "Q5":  "ANSWERED",
+                       "Q6":  "ANSWERED",
+                       "Q7":  "ANSWERED",
+                       "Q8":  "ANSWERED",
+                       "Q9":  "ANSWERED",
+                       "Q10":  "ANSWERED",
+                       "Q11":  "ANSWERED",
+                       "Q12":  "ANSWERED",
+                       "Q13":  "ANSWERED",
+                       "Q14":  "SKIP",
+                       "Q15":  "ANSWERED"
+                   }
+    },
+    {
+        "participantId":  "R04",
+        "submittedAt":  "2026-12-30T23:21:49.836Z",
+        "durationSec":  262,
+        "segment":  "Student-organisation respondents",
+        "answers":  {
+                        "Q1":  "F",
+                        "Q2":  "G",
+                        "Q3":  "C",
+                        "Q4":  "B",
+                        "Q5":  "None",
+                        "Q6":  [
+                                   "B"
+                               ],
+                        "Q7":  "D",
+                        "Q8":  "E",
+                        "Q9":  null,
+                        "Q10":  null,
+                        "Q11":  null,
+                        "Q12":  null,
+                        "Q13":  null,
+                        "Q14":  "A",
+                        "Q15":  ""
+                    },
+        "states":  {
+                       "Q1":  "ANSWERED",
+                       "Q2":  "ANSWERED",
+                       "Q3":  "ANSWERED",
+                       "Q4":  "ANSWERED",
+                       "Q5":  "ANSWERED",
+                       "Q6":  "ANSWERED",
+                       "Q7":  "ANSWERED",
+                       "Q8":  "DERIVED",
+                       "Q9":  "SKIP",
+                       "Q10":  "SKIP",
+                       "Q11":  "SKIP",
+                       "Q12":  "SKIP",
+                       "Q13":  "SKIP",
+                       "Q14":  "ANSWERED",
+                       "Q15":  "OPTIONAL_BLANK"
+                   }
+    },
+    {
+        "participantId":  "R05",
+        "submittedAt":  "2026-12-30T23:32:15.697Z",
+        "durationSec":  611,
+        "segment":  "Professional ops \u0026 support",
+        "answers":  {
+                        "Q1":  "E",
+                        "Q2":  "A",
+                        "Q3":  "C",
+                        "Q4":  "C",
+                        "Q5":  "It was actually, you know, I had to translate the work into simple technical English and make it accessible for everyone to understand and give a gist but a summary and give technical depth also. So that was the hard part to explain.",
+                        "Q6":  [
+                                   "C"
+                               ],
+                        "Q7":  "A",
+                        "Q8":  "C",
+                        "Q9":  "B",
+                        "Q10":  "A",
+                        "Q11":  "C",
+                        "Q12":  "B",
+                        "Q13":  null,
+                        "Q14":  null,
+                        "Q15":  "Well, the nature of my work as per such was to make things easier for me and for everyone. So it kind of messed up in the explanation, but I didn\u0027t have a lot of problem in the facts"
+                    },
+        "states":  {
+                       "Q1":  "ANSWERED",
+                       "Q2":  "ANSWERED",
+                       "Q3":  "ANSWERED",
+                       "Q4":  "ANSWERED",
+                       "Q5":  "ANSWERED",
+                       "Q6":  "ANSWERED",
+                       "Q7":  "ANSWERED",
+                       "Q8":  "ANSWERED",
+                       "Q9":  "ANSWERED",
+                       "Q10":  "ANSWERED",
+                       "Q11":  "ANSWERED",
+                       "Q12":  "ANSWERED",
+                       "Q13":  "SKIP",
+                       "Q14":  "SKIP",
+                       "Q15":  "ANSWERED"
+                   }
+    }
+]

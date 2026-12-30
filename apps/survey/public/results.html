@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research Results — Everyday Work Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#results-main">Skip to results</a>
+    <div class="shell shell--wide">
+      <header class="topbar">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span>Everyday Work Study — Researcher Console</span>
+        </a>
+        <div class="results-actions">
+          <a class="btn btn-ghost" href="./">Open survey</a>
+          <a class="btn btn-ghost" id="export-json-btn" href="/api/export.json">Download JSON</a>
+          <a class="btn btn-primary" id="export-csv-btn" href="/api/export.csv">Download CSV</a>
+        </div>
+      </header>
+
+      <main id="results-main">
+        <div class="results-header">
+          <div>
+            <h1 class="question-title">Research results</h1>
+            <p class="helper-text">Live anonymous responses, pre-registered assumption checks, and verbatim quotes.</p>
+          </div>
+        </div>
+        <div id="status-banner"></div>
+        <section class="summary-grid" id="summary-grid" aria-label="Study summary"></section>
+
+        <section class="panel">
+          <h2>Pre-registered assumptions (A1–A4)</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Prior belief</th>
+                  <th>Observed</th>
+                  <th>Verdict</th>
+                </tr>
+              </thead>
+              <tbody id="assumptions-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Verification by consequence (Q9 × Q10 × Q11)</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Furthest destination (Q9)</th>
+                  <th>Checked all (A)</th>
+                  <th>Checked some (B)</th>
+                  <th>Read only (C)</th>
+                  <th>No review (D)</th>
+                  <th>No source (E)</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Respondent segments &amp; key Part A/C metrics</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Segment / Metric</th>
+                  <th>Count / Fraction</th>
+                </tr>
+              </thead>
+              <tbody id="segments-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Verbatim quotes &amp; response ledger</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Segment</th>
+                  <th>AI status (Q7)</th>
+                  <th>Unprompted pain (Q5)</th>
+                  <th>Incident detail (Q15)</th>
+                  <th>Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="ledger-pager"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script type="module" src="./results.js"></script>
+  </body>
+</html>

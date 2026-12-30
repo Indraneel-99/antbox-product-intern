@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/results", "destination": "/results.html" },
+    { "source": "/api/export.csv", "destination": "/api/export?format=csv" },
+    { "source": "/api/export.json", "destination": "/api/export?format=json" }
+  ]
+}
