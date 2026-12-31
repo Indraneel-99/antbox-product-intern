@@ -10,6 +10,7 @@
     "typecheck": "npm run typecheck --workspace=@proofledger/trust-kernel && npm run typecheck --workspace=@proofledger/web",
     "test": "npm run test --workspace=@proofledger/trust-kernel",
     "eval": "npm run eval --workspace=@proofledger/trust-kernel",
+    "verify-proofs": "npm run verify-proofs --workspace=@proofledger/trust-kernel",
     "build": "npm run build --workspace=@proofledger/web",
     "dev": "npm run dev --workspace=@proofledger/web"
   },

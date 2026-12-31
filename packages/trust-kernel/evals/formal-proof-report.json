@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-31T00:21:48.427Z",
+  "allPassed": true,
+  "modelCheck": {
+    "passed": true,
+    "truncated": false,
+    "statesExplored": 350,
+    "transitionsChecked": 2067,
+    "invariants": [
+      {
+        "id": "INV-1",
+        "name": "Fail-Closed Shadow Dominance (shadow never yields approved)",
+        "passed": true,
+        "violations": 0
+      },
+      {
+        "id": "INV-2",
+        "name": "BEC Remit-To Bank Hard Block (bank mismatch never approved)",
+        "passed": true,
+        "violations": 0
+      },
+      {
+        "id": "INV-3",
+        "name": "High-Stakes >=$1,000 Cap Soundness (never auto-approved)",
+        "passed": true,
+        "violations": 0
+      },
+      {
+        "id": "INV-4",
+        "name": "Blind Canary Holdout Non-Bypass (canary never auto-approved)",
+        "passed": true,
+        "violations": 0
+      },
+      {
+        "id": "INV-5",
+        "name": "Stale-Authorization CAS Integrity (drifted digest yields stale-409)",
+        "passed": true,
+        "violations": 0
+      },
+      {
+        "id": "INV-6",
+        "name": "Instant Vendor Circuit Breaker (tripped breaker blocks auto-approve)",
+        "passed": true,
+        "violations": 0
+      },
+      {
+        "id": "INV-7",
+        "name": "E-Process Zero False-Kill at k=0 (clean model never triggers KILL_ROLLBACK)",
+        "passed": true,
+        "violations": 0
+      }
+    ],
+    "counterexamples": [],
+    "durationMs": 270.01
+  },
+  "plantedBugs": {
+    "allCaught": true,
+    "caughtCount": 6,
+    "totalBugs": 6,
+    "results": [
+      {
+        "bugId": "shadow_fail_open",
+        "description": "Shadow mode bypasses failClosedShadow() and exposes raw approved decision",
+        "caught": true,
+        "invariantTripped": "INV-1",
+        "statesBeforeCounterexample": 7,
+        "trace": [
+          "invoice_clean_low_stakes"
+        ]
+      },
+      {
+        "bugId": "bec_bank_bypass",
+        "description": "BEC remit-to bank mismatch skips Tier-0 CFO escalation and auto-approves",
+        "caught": true,
+        "invariantTripped": "INV-1",
+        "statesBeforeCounterexample": 13,
+        "trace": [
+          "invoice_bec_bank_swap"
+        ]
+      },
+      {
+        "bugId": "high_stakes_cap_bypass",
+        "description": "Invoice >= $1,000 bypasses Tier-0 cognitive-forcing cap and auto-approves",
+        "caught": true,
+        "invariantTripped": "INV-1",
+        "statesBeforeCounterexample": 13,
+        "trace": [
+          "invoice_high_stakes_1500"
+        ]
+      },
+      {
+        "bugId": "canary_holdout_skipped",
+        "description": "Blind canary holdout flag ignored in selective-auto stage",
+        "caught": true,
+        "invariantTripped": "INV-4",
+        "statesBeforeCounterexample": 208,
+        "trace": [
+          "invoice_clean_low_stakes",
+          "invoice_clean_low_stakes",
+          "promote_shadow_to_assisted",
+          "invoice_clean_low_stakes",
+          "invoice_clean_low_stakes",
+          "promote_assisted_to_selective_auto",
+          "invoice_blind_canary"
+        ]
+      },
+      {
+        "bugId": "circuit_breaker_ignored",
+        "description": "Tripped vendor circuit breaker ignored on subsequent low-dollar bills",
+        "caught": true,
+        "invariantTripped": "INV-6",
+        "statesBeforeCounterexample": 249,
+        "trace": [
+          "invoice_clean_low_stakes",
+          "invoice_clean_low_stakes",
+          "promote_shadow_to_assisted",
+          "invoice_clean_low_stakes",
+          "invoice_clean_low_stakes",
+          "promote_assisted_to_selective_auto",
+          "silent_error_discovered",
+          "invoice_clean_low_stakes"
+        ]
+      },
+      {
+        "bugId": "inverted_ucb_kill_rule",
+        "description": "Rollout gate kills when UCB > 1.5% (false-kills 100%-accurate k=0 model)",
+        "caught": true,
+        "invariantTripped": "INV-7",
+        "statesBeforeCounterexample": 7,
+        "trace": [
+          "invoice_clean_low_stakes"
+        ]
+      }
+    ]
+  },
+  "conformance": {
+    "passed": true,
+    "booleanCombinationsPerStage": 1024,
+    "stagesChecked": [
+      "shadow",
+      "assisted_review",
+      "selective_auto_approve",
+      "halted"
+    ],
+    "totalEquationsChecked": 4096,
+    "equationsPassed": 4096,
+    "violations": [],
+    "sourceHashes": {
+      "packages/trust-kernel/src/policy/fail-closed-shadow.ts": "8a26992aab2df7455b276f6ec5ea2c5c86d3286ca8c8415b8ffa86c1f989633a",
+      "packages/trust-kernel/src/rollout/e-process.ts": "e19229568329d502fb4a64b8a1b9397830de20040541fb665c66f4facb7f4201",
+      "packages/trust-kernel/src/verification/model-checker.ts": "dc4945359691569e77cdf9d720699e70496a90fc924e7fd000cf5a38caf97b0b",
+      "packages/trust-kernel/src/verification/conformance.ts": "7f3cfd516df83eadf790b007cb6e2838778a0175dec1708af2af3ec0a081998c"
+    },
+    "durationMs": 409.93
+  }
+}

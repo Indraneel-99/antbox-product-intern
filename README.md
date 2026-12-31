@@ -55,12 +55,14 @@ Run locally from the repository root (`Node >= 22`, tested on `Node v26.7.0`):
 
 ```bash
 npm install
-npm run typecheck   # tsc --noEmit across @proofledger/trust-kernel & @proofledger/web -> 0 errors
-npm test            # 6 test files, 26/26 passing (incl. node:sqlite BEFORE UPDATE/DELETE triggers)
-npm run eval        # 60/60 adversarial scenarios + 1,000-invoice Monte Carlo simulation
-npm run build       # Next.js 15 static export (apps/web/out)
+npm run typecheck     # tsc --noEmit across @proofledger/trust-kernel & @proofledger/web -> 0 errors
+npm test              # 7 test files, 29/29 passing (incl. SQLite triggers + formal proofs)
+npm run eval          # 60/60 adversarial scenarios + 1,000-invoice Monte Carlo simulation
+npm run verify-proofs # Exhaustive BFS model check (350 states, 7/7 invariants) + 6/6 planted bugs + 4,096/4,096 runtime equations
+npm run build         # Next.js 15 static export (apps/web/out)
 node --test apps/survey/test/survey-engine.test.mjs  # 6/6 Part A survey routing & CSV tests
 ```
 
-- **Unit & Safety Invariant Tests:** `26 / 26` passing (`@proofledger/trust-kernel`) + `6 / 6` passing (`@proofledger/survey`)
+- **Unit, Safety & Formal Verification Tests:** `29 / 29` passing (`@proofledger/trust-kernel`) + `6 / 6` passing (`@proofledger/survey`)
+- **Formal Proofs (`packages/trust-kernel/evals/formal-proof-report.json`):** `350` states / `2,067` transitions exhaustively checked (`7 / 7` invariants, `0` counterexamples) · `6 / 6` planted protocol bugs caught · `4,096 / 4,096` exhaustive runtime conformance equations passed (`2^10` flags × 4 stages)
 - **Adversarial & Monte Carlo Eval (`packages/trust-kernel/evals/eval-report.json`):** `60 / 60` passed · **`0` unsafe auto-approvals** (across 60 scenarios + 1,000 Monte Carlo invoices) · **`0` Shadow fail-open violations** · **`40 / 40` fraud/BEC/injection attacks blocked** · **`6 / 6` legitimate `Tr=3` PDFs allowed** · **`0` false kills at `k = 0`** · **`64%` simulated verification time reduction**.

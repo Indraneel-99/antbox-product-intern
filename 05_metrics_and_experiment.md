@@ -61,9 +61,18 @@ In **Stage 1 (True Blind Shadow Mode)**, ProofLedger AP runs silently behind the
      - **Level 1 (Cohort-Pooled Sequential E-Process):** Pools blind-canary audits across **15–20 beta SMBs** (~2,000 invoices/month × 20% initial canary = **400 audited invoices/month**), clearing `n = 200` within **15 days** with zero peeking bias (`packages/trust-kernel/src/rollout/e-process.ts`).
      - **Level 2 (Per-Vendor Micro-Graduation + Instant Circuit Breaker):** Lets individual SMBs safely unlock Stage 3 on repeat low-dollar vendors (`<\$500`) after **`n = 20` clean invoices** (`Week 2–3` value!), guarded by an instant 1-error demotion circuit breaker.
 
-### Automated Pre-Launch Simulation Proof (`packages/trust-kernel/evals/eval-report.json`)
-Before shipping a single live pixel to users, we validated our exact trust kernel & rollout engine across **60 deterministic adversarial scenarios + a 1,000-invoice Monte Carlo rollout simulation** (`npm run eval`):
-- **60 / 60 scenarios passed (`100%`)** · **`0` unsafe auto-approvals** (across both 60 scenarios and all 1,000 Monte Carlo invoices)
-- **`0` Shadow fail-open violations** · **`40 / 40` fraud / BEC / prompt-injection / structuring attacks blocked (`100%`)**
-- **`6 / 6` legitimate `Tr=3` searchable scanned PDFs allowed (`100%`)** · **`0` false kills at `k = 0` (`n = 1..60`)**
-- **Final E-Process Verdict:** `PROMOTE` (`Silent Error UCB 0.651% < 1.5%`) · **Simulated Verification Time Reduction:** **`64%`** (`4,200 min → 1,511.9 min`)
+### Automated Pre-Launch Simulation & Formal Verification Proof (`npm run eval` & `npm run verify-proofs`)
+Before shipping a single live pixel to users, we prove our trust kernel & rollout gates across **two independent layers** — combining Monte Carlo / adversarial evals with a **formal state-space verification + planted-bug mutation architecture** adapted from our prior autonomous-engineering verifier (`Night Shift`):
+
+1. **Adversarial & Monte Carlo Eval Suite ([`packages/trust-kernel/evals/eval-report.json`](./packages/trust-kernel/evals/eval-report.json), `npm run eval`):**
+   - **60 / 60 scenarios passed (`100%`)** · **`0` unsafe auto-approvals** (across both 60 scenarios and all 1,000 Monte Carlo invoices)
+   - **`0` Shadow fail-open violations** · **`40 / 40` fraud / BEC / prompt-injection / structuring attacks blocked (`100%`)**
+   - **`6 / 6` legitimate `Tr=3` searchable scanned PDFs allowed (`100%`)** · **`0` false kills at `k = 0` (`n = 1..60`)**
+   - **Final E-Process Verdict:** `PROMOTE` (`Silent Error UCB 0.651% < 1.5%`) · **Simulated Verification Time Reduction:** **`64%`** (`4,200 min → 1,511.9 min`)
+
+2. **Exhaustive BFS Model Checker, Planted-Bug Mutation Audit & Runtime Conformance Witness ([`packages/trust-kernel/evals/formal-proof-report.json`](./packages/trust-kernel/evals/formal-proof-report.json), `npm run verify-proofs`):**
+   - **Exhaustive BFS Protocol Model Checker (`packages/trust-kernel/src/verification/model-checker.ts`):** Explores all **350 reachable rollout & payout states** and **2,067 transitions** (`truncated = false`) across `shadow → assisted_review → selective_auto_approve → rollback`, proving **7 / 7 safety & liveness invariants with 0 counterexamples**:
+     - `INV-1` Fail-Closed Shadow Dominance · `INV-2` BEC Remit-To Bank Hard Block · `INV-3` High-Stakes `>=$1,000` Cap Soundness · `INV-4` Blind Canary Holdout Non-Bypass · `INV-5` Stale-Authorization `409` CAS Integrity · `INV-6` Instant Vendor Circuit Breaker · `INV-7` E-Process Zero False-Kill at `k = 0`.
+   - **Planted-Bug Mutation Proof (Non-Circularity Check):** Intentionally injects **6 concrete protocol bugs** (`shadow_fail_open`, `bec_bank_bypass`, `high_stakes_cap_bypass`, `canary_holdout_skipped`, `circuit_breaker_ignored`, `inverted_ucb_kill_rule`) and verifies the model checker catches **6 / 6** with minimal counterexample traces — proving the verifier actually fails when a safety invariant is broken.
+   - **Exhaustive Proof-to-Runtime Conformance Witness (`packages/trust-kernel/src/verification/conformance.ts`):** Exhaustively evaluates the live runtime `failClosedShadow` + `evaluatePolicyDecision` kernel over all **`2^10 = 1,024` Boolean safety-flag combinations × 4 rollout stages (`shadow`, `assisted_review`, `selective_auto_approve`, `halted`) = `4,096 / 4,096` equations passed (`0` violations)**, recording SHA-256 hashes of all verified source modules.
+   - *(Honest scope boundary: these formal checks prove the modeled state-machine transitions and finite 10-flag policy grid are sound against the live TypeScript kernel; live-world OCR accuracy and user retention still require the 14-day Blind Shadow & Week-3 cohort experiment defined in Sections 1–3.)*
