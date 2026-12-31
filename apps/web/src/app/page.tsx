@@ -44,7 +44,7 @@ export default function ProofLedgerApp() {
     engine.init().then((snap) => setSnapshot(snap));
   }, []);
 
-  // Keyboard-first triage shortcuts (J / K / Esc)
+  // Keyboard-first triage shortcuts (J / K / A / Esc)
   useEffect(() => {
     if (!snapshot) return;
     const ids = Object.keys(snapshot.records);
@@ -55,7 +55,7 @@ export default function ProofLedgerApp() {
         setTrustLabOpen(false);
         return;
       }
-      if (activeTab !== 'review' || onboardingOpen) return;
+      if (activeTab !== 'review' || onboardingOpen || trustLabOpen) return;
       const idx = ids.indexOf(selectedId);
       if (e.key.toLowerCase() === 'j' && idx >= 0) {
         const next = ids[(idx + 1) % ids.length]!;
@@ -65,11 +65,39 @@ export default function ProofLedgerApp() {
         const prev = ids[(idx - 1 + ids.length) % ids.length]!;
         setSelectedId(prev);
         setShowHiddenInjectionLayer(false);
+      } else if (e.key.toLowerCase() === 'a') {
+        const rec = snapshot.records[selectedId];
+        if (!rec || rec.uiStatus !== 'pending') return;
+        const ev = rec.evaluation;
+        const ex = rec.packet.extraction;
+        const isBec = !ev.threeWayResult.bankVerification.verified;
+        const isInjection = ev.injectionResult.decision === 'denied';
+        const isStructured = ev.threeWayResult.structuringCheck.blocked;
+        const needsForcing =
+          ev.shadowResult.effective.requiresCognitiveForcing &&
+          ex.totalMinor >= 100_000 &&
+          !rec.cognitiveForcingVerified &&
+          !isInjection &&
+          !isBec;
+        if (isBec || isInjection || isStructured || needsForcing || !ev.threeWayResult.checksum.ok) {
+          return;
+        }
+        const action = rec.editHistory.length > 0 ? 'edit_then_approve' : 'approve';
+        engineRef.current!
+          .commitAction({ invoiceId: rec.packet.id, action })
+          .then(({ snapshot: snap, commitResult }) => {
+            setSnapshot(snap);
+            if (commitResult.httpStatus === 200) {
+              flashToast(`${rec.packet.id} ${action.replace(/_/g, ' ')} committed to SHA-256 ledger`);
+            } else {
+              flashToast(`Blocked (${commitResult.httpStatus}): ${commitResult.message}`);
+            }
+          });
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [snapshot, activeTab, selectedId, onboardingOpen]);
+  }, [snapshot, activeTab, selectedId, onboardingOpen, trustLabOpen]);
 
   if (!snapshot) {
     return (

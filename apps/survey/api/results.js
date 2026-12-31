@@ -9,15 +9,15 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (!checkAdminAuth(req)) {
-    res.status(401).json({ error: 'Enter your researcher access key to view results.' });
-    return;
-  }
-
   try {
+    const isAdmin = checkAdminAuth(req);
     const records = await listAllResponseRecords();
     const analysis = analyzeResponses(records);
-    res.status(200).json({ analysis, records });
+    const safeRecords = isAdmin
+      ? records
+      : records.map(({ blobPathname, ...publicRecord }) => publicRecord);
+
+    res.status(200).json({ analysis, records: safeRecords, isAdmin });
   } catch (err) {
     res.status(500).json({ error: 'Could not load responses from storage.' });
   }

@@ -16,6 +16,7 @@ const PAGE_SIZE = 10;
 const ADMIN_KEY_STORAGE = 'everyday_work_study_admin_key';
 let currentPage = 1;
 let allRecords = [];
+let isAdminSession = false;
 
 function getAdminKey() {
   try {
@@ -210,6 +211,8 @@ function renderLedgerPage() {
     const isExternal = Boolean(window.SURVEY_CONFIG && /^https?:\/\//i.test(window.SURVEY_CONFIG.RESULTS_URL || ''));
     if (isExternal) {
       tdAction.appendChild(el('span', { className: 'meta-pill' }, 'In Sheet'));
+    } else if (!isAdminSession) {
+      tdAction.appendChild(el('span', { className: 'meta-pill' }, 'Verified'));
     } else {
       const delBtn = el('button', { type: 'button', className: 'btn btn-ghost', 'aria-label': `Delete ${r.respondentId}` }, 'Remove');
       delBtn.style.minHeight = '36px';
@@ -333,6 +336,7 @@ async function loadResults() {
     }
     if (!resp.ok) throw new Error('Could not load saved survey results.');
     const data = await resp.json();
+    isAdminSession = Boolean(data.isAdmin);
     const rawRecords = data.records || [];
     allRecords = rawRecords.map((r, idx) => {
       if (r.states && r.segment) return r;
